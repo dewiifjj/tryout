@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>tryout</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <!-- navbar -->
+    <header class="navbar">
+        <div class="logo"><a href="#">Math with Dewi</a></div>
+    </header>
+
+    <!-- main layout -->
+    <main class="quiz-layout">
+
+        <!-- sidebar -->
+         <aside class="sidebar">
+            <!-- timer -->
+            <div class="timer-box">
+                <h2>Waktu Tersisa: <span id="time">02:00:00</span></h2>
+            </div>
+
+            <!-- navigation number -->
+            <div id="nav" class="question-nav"></div>
+         </aside>
+          <div class="quiz-container">
+
+            <!-- question card -->
+            <section class="question-card">
+
+                <!-- question -->
+                <p id="question-text"></p>
+                <!-- question image -->
+                <img  id="question-image" class="question-image" src="" alt="">
+                
+                <!-- question subtext -->
+                <p id="question-subtext"></p>
+                
+                <!-- option  -->
+                <div id="options"></div>
+            
+                <!-- navigation button -->
+                 <div class="navigation-buttons">
+                    <button id="prevBtn" class="nav-btn">Sebelumnya</button>
+                    <button id="nextBtn" class="nav-btn">Selanjutnya</button>
+                 </div>
+
+            <!-- finish button -->
+                <div class="button-wrapper">
+                    <button id="finish-btn" class="finish-btn" onclick="submitExam()">Selesai</button>
+                </div>
+           </section>
+          </div>    
+    </main>
+
+     <script src="questions.js" defer></script>
+     <script src="script.js" defer></script>
+</body>
+</html>
