@@ -1,11 +1,28 @@
-
-/* navbar */
-@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Space+Grotesk:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Audiowide&display=swap');
 :root {
-    --accent-color: #134686;
-    --base-color: white;
-    --text-color: #2e2b41;
-    --input-color: #f3f0ff;
+    /* ACCENT COLOR: Steel Blue yang teduh dan profesional */
+    --accent-color: #3B7597;
+    /* Warna teks di atas warna aksen (wajib putih agar kontras) */
+    --accent-text-color: #FFFFFF; 
+    --accent-hover: #2E5D7A;
+
+    /* BASE & SURFACE: Menggunakan tone putih-kebiruan tipis agar serasi */
+    --base-color: #FFFFFF;       /* Latar belakang utama (bersih) */
+    --surface-color: #F4F7F9;    /* Untuk card, sidebar, atau section pemisah */
+
+    /* TEXT & BORDER: Menggunakan Slate gelap agar web terlihat tajam & premium */
+    --text-color: #1E293B;       /* Slate 800 (bukan hitam pekat, lebih modern) */
+    --text-muted: #64748B;       /* Untuk sub-judul atau teks yang kurang penting */
+    --border-color: #E2E8F0;     /* Border tipis yang bersih */
+
+    /* INPUT COLOR: Warna background untuk form input */
+    --input-color: #F8FAFC;      /* Sedikit lebih terang dari surface agar form terlihat jelas */
+
+    /* SYSTEM COLORS: Disesuaikan agar senada dengan kecerahan warna aksen */
+    --success-color: #10B981;    /* Emerald Green (sukses/benar) */
+    --error-color: #F43F5E;      /* Rose Red (gagal/salah) */
+    --warning-color: #F59E0B;    /* Amber Yellow (peringatan/tips) */
 }
 
 *{
@@ -24,7 +41,16 @@ html {
 body{
     min-height: 100vh;
     padding-top:50px;
-    background: var(--base-color);
+    background: var(--surface-color);
+}
+
+html, body {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar, body::-webkit-scrollbar {
+    display: none;
 }
 
 
@@ -59,13 +85,17 @@ header {
     left:0;
     z-index:1000;
     justify-content: space-between;
-    background-color: var(--base-color);
+    background-color: var(--accent-color);
     box-shadow: 0 1px 10px rgba(0,0,0,0.05);
+    border-bottom: 1px solid var(--border-color);
 }
 
 .navbar .logo a {
-    font-size: 1.5rem;
-    font-weight: 600;
+    font-family: 'Audiowide', sans-serif;
+    font-size: 2rem;
+    color: var(--accent-text-color);
+    font-weight: 1000;
+    letter-spacing: -0.02em;
 }
 
 .navbar .links {
@@ -86,20 +116,25 @@ header {
 .sidebar{
     width: 280px;
     flex-shrink: 0;
-    background:white;
-    padding: 10px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+    background:var(--base-color);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.02);
     position: sticky;
-    top: 20px;
+    top: 90px;
     height: fit-content;
+    /* display: flex;
+    flex-direction: column; */
+    gap: 20px;
 }
 
 .sidebar .question-nav{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    justify-content: flex-start;
-    margin-top: 10px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    justify-content: center;
+    margin-top: 0;
 }
 
 .quiz-container {
@@ -109,16 +144,19 @@ header {
 }
 
 .timer-box {
-    display: inline-flex;
-    background: #f3f0ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #EBF3F7;
     color:var(--accent-color);
-    padding: 10px 18px;
+    padding: 12px 30px;
     border-radius: 14px;
-    text-align: center;
-    /* margin-bottom: 10px; */
-    gap: 8px;
-    font-weight: 600;
-    /* font-size: 18px; */
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.5px;
+    width: 120px;
+    box-sizing: border-box;
+    margin-bottom: 12px;
 
 }
 
@@ -130,12 +168,17 @@ header {
 }
 
 .question-card {
-    background: white;
+    background: var(--base-color);
     padding: 30px 40px;
     border-radius: 24px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
     text-align: left;
     font-size: 14px;
+    position: relative;
+    padding-bottom: 60px;
+
+    /* display: flex;
+    flex-direction: column; */
 
 }
 
@@ -148,8 +191,8 @@ header {
     justify-content: space-between;
     align-items: center;
 
-    background: #f8f7ff;
-    border: 2px solid #ecebff;
+    background: var(--input-color);
+    border: 2px solid var(--border-color);
     border-radius: 18px;
     padding: 18px;
     margin: 18px 0;
@@ -174,63 +217,79 @@ header {
     border-radius: 12px;
     cursor: pointer;
     font-weight: 600;
-    background: #ecebff;
-    color: #2e2b41;
+    background: var(--border-color);
+    color: var(--text-color);
     transition: 0.2s ease;
 }
 
 .tf-buttons button:hover {
-    transform: translateX(-2px);
+    transform: translateY(-2px);
     opacity: 0.9;
 }
 
 .tf-buttons button.selected {
     background: var(--accent-color);
-    color: white;
+    color: var(--accent-text-color);
 }
 
+
 .finish-btn {
-    margin-top: 30px;
-    background: var(--accent-color);
-    color: white;
+    height: 46px;
+    padding: 0 24px;
     border: none;
-    padding: 14px 28px;
     border-radius: 16px;
+    background: var(--warning-color);
+    color: var(--text-color);
     font-size: 16px;
     font-weight: bold;
     cursor: pointer;
+    display: none; /* Dikontrol penuh oleh JS */
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
     display: none;
+    margin-left: auto;;
+    pointer-events: auto; /* Mengaktifkan kembali tombol agar bisa diklik */
+    
 }
 
 .finish-btn:hover{
-    opacity: 0.9;
+    background: var(--accent-hover);
+    transform: translateY(-2px);
 }
+
 
 .navigation-buttons {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     margin-top: 30px;
 }
 
 .nav-btn{
-    padding: 12px 24px;
+    height: 46px;
+    padding: 0 24px;
     border: none;
     border-radius: 16px;
     background: var(--accent-color);
-    color: white;
+    color: var(--accent-text-color);
     font-size: 16px;
     font-weight: 600;
     cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     transition: .2s;
 }
 
 .nav-btn:hover{
-    opacity: 0.9;
+    background: var(--accent-hover);
     transform: translateY(-2px);
 }
 
 .nav-btn:disabled{
-    background: #ccc;
+    background: var(--border-color);
+    color: var(--text-muted);
     cursor: not-allowed;
     transform: none;
 }
@@ -244,9 +303,10 @@ header {
 
 .option {
     padding: 12px 28px;
-    background: white;
-    border: 2px solid #e5e7eb;
-    margin: 5px 0;
+    background: var(--base-color);
+    border: 2px solid var(--border-color);
+    border-radius: 14px;
+    margin: 12px 0;
     cursor: pointer;
     font-size: 12px;
     font-weight: 500;
@@ -255,32 +315,38 @@ header {
 
 .option:hover {
     border-color: var(--accent-color);
+    background: var(--input-color);
 }
 
 .option.selected {
     background: var(--accent-color);
-    color: white;
+    color: var(--accent-text-color);
     border-color: var(--accent-color);
 }
 
 .question-nav button {
-    width: 42px;
-    height: 42px;
+    width: 100%;
+    height: 44px;
     border: none;
-    border-radius: 1rem;
-    background: #ecebff;
-    color: #2d3436;
-    font-weight: bold;
+    border-radius: 12px;
+    background: var(--input-color);
+    color: var(--text-color);
+    font-weight: 600;
+    font-size: 13px;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), 
+                background-color 0.2s ease, 
+                box-shadow 0.2s ease;
+    
 }
 
 .question-nav button:hover {
     transform: scale(1.05);
+    background:var(--warning-color);
 }
 
 button.active {
-    background: #f06272;
+    background: var(--warning-color);
     color: var(--text-color);
 }
 
@@ -295,34 +361,64 @@ button.answered {
 }
 
 @media (max-width: 900px){
+    
     .quiz-layout{
         padding: 10px;
         flex-direction: column;
+        gap: 12px;
     }
 
     .sidebar{
         width: 100%;
         position: static;
+        padding:12px;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap:12px;
+    }
+
+    .timer-box{
+        padding: 8px 12px;
+        font-size: 11px;
+        border-radius: 10px;
+        flex-shrink: 0;
+        margin-bottom: 0;
+        width: 100px;
     }
 
     .sidebar .question-nav{
+        margin-top: 0;
+        flex:1;
+        display: flex;
         justify-content: flex-start;
         flex-wrap: nowrap;
         overflow-x: auto;
+        gap: 8px;
+        padding: 4px 0;
         padding-bottom: 6px;
         scrollbar-width: none;
     }
 
     .question-card{
-        padding: 24px;
-        width: 100%;
+        padding: 20px;
+        /* width: 100%; */
     }
 
     .question-nav button{
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        font-size: 11px;
         flex-shrink: 0;
     }
 
     .quiz-container{
         width: 100%;
+    }
+
+    .button-wrapper {
+        margin-top: -46px;
     }
 }
